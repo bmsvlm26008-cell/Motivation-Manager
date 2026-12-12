@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivation Manager | Herzberg Challenge</title>
+<style>
+:root{--navy:#101a35;--blue:#3157b7;--gold:#f4b942;--ink:#18223b;--muted:#65708a;--bg:#f3f6fc;--white:#fff;--green:#16845b;--red:#c34c55}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#edf2ff,#f9f6ee);color:var(--ink);min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:22px 15px 40px}.hero{background:var(--navy);color:white;padding:25px;border-radius:20px;box-shadow:0 12px 28px #18264a25}
+.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:6px 10px;border-radius:30px;font-size:12px;letter-spacing:.5px}
+h1{font-size:clamp(28px,6vw,42px);margin:14px 0 8px}.hero p{color:#d9e2ff;line-height:1.5;margin:0}
+.panel{background:white;border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 8px 24px #18264a12}
+h2{margin:0 0 12px;font-size:23px}.muted{color:var(--muted);line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#f1f4fc;border-radius:13px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white;margin:5px 5px 0 0}
+button.secondary{background:#e9eefb;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:9px;background:#e8edf7;border-radius:10px;overflow:hidden;margin:14px 0}.bar{height:100%;background:var(--gold);width:0%;transition:.3s}
+.choice{display:block;width:100%;text-align:left;background:#f7f8fc;color:var(--ink);border:2px solid #e3e8f3;margin:10px 0;padding:15px;line-height:1.4}
+.choice:hover{border-color:var(--blue)}.choice.selected{border-color:var(--blue);background:#eef2ff}
+.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}.good{background:#e8f7ef;color:#126342}.bad{background:#fff0ef;color:#923b41}
+.hidden{display:none}.pill{font-size:12px;font-weight:bold;padding:5px 9px;border-radius:30px;background:#fff1ce;color:#76500a}
+.result{font-size:42px;font-weight:800;color:var(--blue)}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <span class="tag">PRINCIPLES OF MANAGEMENT • INTERACTIVE LEARNING</span>
+ <h1>Motivation Manager</h1>
+ <p>Can you build a workplace where people are satisfied <em>and</em> motivated? Play the Herzberg Two-Factor Challenge and find out.</p>
+</header>
+<section class="panel" id="intro">
+ <h2>Welcome, Manager!</h2>
+ <p class="muted">You are the manager of BrightWorks, a growing company. Your team is losing enthusiasm. In each situation, choose the best action. Learn to distinguish <b>hygiene factors</b> (which prevent dissatisfaction) from <b>motivators</b> (which create satisfaction and encourage growth).</p>
+ <div class="stats">
+  <div class="stat"><b>5</b><span>WORKPLACE CHALLENGES</span></div>
+  <div class="stat"><b>2</b><span>FACTOR TYPES</span></div>
+  <div class="stat"><b>100</b><span>MAXIMUM POINTS</span></div>
+ </div>
+ <button onclick="startGame()">Start the challenge →</button>
+</section>
+<section class="panel hidden" id="game">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="pill" id="round">CHALLENGE 1 OF 5</span><b>Score: <span id="score">0</span></b></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <h2 id="question"></h2><p class="muted" id="scenario"></p>
+ <div id="choices"></div><div id="feedback" class="hidden"></div>
+ <button id="next" class="hidden" onclick="nextQuestion()">Next challenge →</button>
+</section>
+<section class="panel hidden" id="result">
+ <h2>Challenge complete!</h2><div class="result" id="finalScore">0/100</div>
+ <h3 id="message"></h3><p class="muted" id="summary"></p>
+ <div class="stats">
+  <div class="stat"><b id="correct">0/5</b><span>CORRECT ANSWERS</span></div>
+  <div class="stat"><b id="hygiene">0</b><span>HYGIENE FACTORS IDENTIFIED</span></div>
+  <div class="stat"><b id="motivator">0</b><span>MOTIVATORS IDENTIFIED</span></div>
+ </div>
+ <button onclick="restart()">Play again ↻</button>
+</section>
+<section class="panel">
+ <h2>Quick theory guide</h2>
+ <p><b>Hygiene factors</b> include salary, job security, working conditions, company policies, supervision and relationships. Their absence can cause dissatisfaction, but their presence alone does not guarantee motivation.</p>
+ <p><b>Motivators</b> include achievement, recognition, meaningful work, responsibility, advancement and personal growth. These factors create job satisfaction and encourage employees to perform.</p>
+ <p class="muted"><b>Key lesson:</b> Managers should first address poor hygiene factors, then enrich jobs with motivators. This reflects Frederick Herzberg's Two-Factor Theory.</p>
+</section>
+<div class="footer">Motivation Manager • A learning game for Principles of Management</div>
+</div>
+<script>
+const questions=[
+{q:"Your employees complain that their pay is unfair compared with similar jobs. What should you address first?",s:"The team feels underpaid and believes the salary policy is unfair.",a:[["Introduce a fair and transparent salary structure","h"],["Give everyone a more challenging project","m"],["Offer public praise at the next meeting","m"]],correct:0,why:"Salary is a hygiene factor. Fair pay helps prevent dissatisfaction, although a raise alone may not create lasting motivation."},
+{q:"An employee says the work is repetitive and offers no chance to use their skills. What is the best response?",s:"Pay and office conditions are acceptable, but the employee feels bored.",a:[["Improve the office lighting","h"],["Redesign the role to include meaningful, challenging tasks","m"],["Publish a stricter attendance policy","h"]],correct:1,why:"Meaningful and challenging work is a motivator. Job enrichment can increase satisfaction by making work more interesting."},
+{q:"Staff are worried because company rules keep changing without explanation. What should you do?",s:"Confusing policies are creating frustration across the department.",a:[["Clarify and communicate consistent company policies","h"],["Give top performers extra responsibility","m"],["Create an employee-of-the-month award","m"]],correct:0,why:"Company policies and administration are hygiene factors. Clear, fair rules reduce dissatisfaction."},
+{q:"A team member has successfully completed a difficult project but feels unnoticed. What action best addresses this?",s:"The employee wants their contribution to be valued.",a:[["Recognise the achievement specifically and sincerely","m"],["Change the break-room furniture","h"],["Rewrite the leave policy","h"]],correct:0,why:"Recognition for achievement is a motivator. It helps employees feel valued and satisfied with their work."},
+{q:"Your team is performing well and wants to develop further. Which action is most likely to build lasting motivation?",s:"Employees already have safe conditions, fair pay and supportive supervision.",a:[["Add more rules for daily tasks","h"],["Provide growth opportunities and greater responsibility","m"],["Focus only on improving the parking area","h"]],correct:1,why:"Advancement, growth and responsibility are motivators. They encourage development and deeper job satisfaction."}
+];
+let index=0,score=0,correct=0,hCount=0,mCount=0,answered=false;
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');index=0;score=0;correct=0;hCount=0;mCount=0;showQuestion()}
+function showQuestion(){answered=false;let q=questions[index];document.getElementById('round').textContent=`CHALLENGE ${index+1} OF ${questions.length}`;document.getElementById('score').textContent=score;document.getElementById('bar').style.width=(index/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('scenario').textContent=q.s;document.getElementById('feedback').className='hidden';document.getElementById('next').classList.add('hidden');let box=document.getElementById('choices');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+a[0];b.onclick=()=>choose(i);box.appendChild(b)})}
+function choose(n){if(answered)return;answered=true;let q=questions[index],ok=n===q.correct;if(ok){score+=20;correct++;if(q.a[n][1]==='h')hCount++;else mCount++}document.getElementById('score').textContent=score;[...document.querySelectorAll('.choice')].forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('selected')});let f=document.getElementById('feedback');f.className='feedback '+(ok?'good':'bad');f.innerHTML='<b>'+(ok?'Correct! +20 points':'Not quite — no points this time')+'</b><br>'+q.why;document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=index===questions.length-1?'See my results →':'Next challenge →'}
+function nextQuestion(){index++;if(index<questions.length)showQuestion();else finish()}
+function finish(){document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('bar').style.width='100%';document.getElementById('finalScore').textContent=score+'/100';document.getElementById('correct').textContent=correct+'/5';document.getElementById('hygiene').textContent=hCount;document.getElementById('motivator').textContent=mCount;let msg=score>=80?'Excellent leadership!':score>=60?'Good effort, Manager!':'Keep learning, Manager!';document.getElementById('message').textContent=msg;document.getElementById('summary').textContent=score>=80?'You understand how to reduce dissatisfaction and build genuine motivation. Remember to use both types of factors.':score>=60?'You are developing your management skills. Review the theory guide and try again.':'Review the theory guide: hygiene factors prevent dissatisfaction, while motivators build satisfaction and growth.'}
+function restart(){startGame()}
+</script>
+</body>
+</html>
